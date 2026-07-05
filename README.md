@@ -40,12 +40,75 @@ Web app nội bộ xây dựng trên **Google Apps Script** + **Google Sheets**,
 
 ## Import dữ liệu cũ từ Excel
 
-1. Upload file Excel vào Google Drive, mở bằng Google Sheets
-2. Vào Apps Script của file đó, copy toàn bộ `.gs` và `index.html`
-3. Chạy `migrateFromXlsx()` — tự động đọc sheet và tạo dữ liệu
-4. Nếu file Excel > 50MB, ảnh sẽ không được import tự động.  
-   Dùng script `extract_images.py` để trích xuất ảnh cục bộ, upload lên Drive,  
-   rồi chạy `migrateImages('FOLDER_ID')` để gán ảnh vào từng đơn.
+### Schema file Excel
+
+File Excel cần có **một sheet dữ liệu** (không phải sheet HaiLux) với header row chứa các cột sau:
+
+| Cột | Bắt buộc | Ghi chú |
+|-----|----------|---------|
+| `Mã SP` | ✅ | Mã đơn hàng, dùng làm khóa định danh |
+| `Tên Sản Phẩm` | ✅ | Tên sản phẩm / đơn hàng |
+| `Ngày nhận` | — | Ngày tiếp nhận đơn |
+| `Deadline` | — | Hạn hoàn thành |
+| `Phân loại` | — | Loại sản phẩm (Túi, Giày, Vali…) |
+| `Tên khách hàng` | — | Họ tên khách |
+| `SĐT + Địa chỉ` | — | Liên hệ khách |
+| `Hạng Mục Sửa` | — | Mô tả công việc cần làm |
+| `Báo giá` | — | Số tiền (số nguyên, không cần định dạng) |
+| `Trạng Thái` | — | `Đang làm` / `Hoàn thành` / `Hủy`… |
+| *(Ảnh nhúng)* | — | Insert ảnh trực tiếp vào ô cùng dòng với `Mã SP` |
+
+> **Quan trọng:** Script xác định ảnh thuộc đơn nào bằng **vị trí dòng** — ảnh nhúng ở dòng nào sẽ được gán cho `Mã SP` ở dòng đó. Không cần đặt tên ảnh theo quy ước gì khi nhúng vào Excel.
+
+### Cách import
+
+**Cách 1 — File ≤ 50MB (khuyến nghị):**
+
+1. Upload file Excel lên Google Drive, mở bằng Google Sheets
+2. Vào Apps Script của file, copy toàn bộ `.gs` và `index.html`
+3. Chạy `migrateFromXlsx()` — tự động đọc sheet, extract ảnh và tạo dữ liệu
+
+**Cách 2 — File > 50MB hoặc cần extract ảnh thủ công:**
+
+```bash
+# Cài dependency (một lần)
+pip install pandas openpyxl
+
+# Chạy script — output ra thư mục job_images/ cạnh file xlsx
+python3 extract_images.py "path/to/file.xlsx"
+```
+
+Script sẽ:
+- Tìm header row có cột `Mã SP`
+- Map ảnh nhúng theo số dòng → đặt tên `{MÃ_SP}_avatar.{ext}`
+- Lưu toàn bộ vào thư mục `job_images/`
+
+Sau đó:
+
+1. Upload thư mục `job_images/` lên Google Drive, mở thư mục đó ra
+2. Lấy **Folder ID** từ thanh địa chỉ trình duyệt. Link Drive có dạng:
+
+   ```
+   https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz012345
+                                           └──────────── Folder ID ───────────┘
+   ```
+
+   Folder ID là đoạn ký tự **sau `/folders/`** — ví dụ trên thì Folder ID là `1AbCdEfGhIjKlMnOpQrStUvWxYz012345`
+
+3. Vào Apps Script của file Google Sheets (Extensions → Apps Script), mở file `Migration.gs`
+4. Hàm `migrateImages(folderId)` cần tham số nên không bấm Run trực tiếp được — thêm một hàm nhỏ gọi kèm Folder ID vào cuối file `Migration.gs`:
+   ```javascript
+   function runMigrateImages() {
+     migrateImages('1AbCdEfGhIjKlMnOpQrStUvWxYz012345'); // thay Folder ID của bạn vào đây
+   }
+   ```
+5. Trên thanh công cụ phía trên, ở dropdown chọn hàm, chọn **`runMigrateImages`** → bấm nút **▶ Run**
+6. Lần đầu chạy, Google sẽ hỏi cấp quyền truy cập Drive → bấm **Cho phép** (Allow)
+7. Xem kết quả ở tab **Execution log** phía dưới — sẽ hiện dòng kiểu:
+   ```
+   Xong! Cập nhật 42 ảnh, bỏ qua 3 file.
+   ```
+   Nếu có job không được gán ảnh, log sẽ ghi rõ `Không tìm thấy job với code: ...` để kiểm tra lại tên file trong `job_images/`.
 
 ## Yêu cầu
 
