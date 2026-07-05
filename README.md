@@ -114,3 +114,6 @@ Sau đó:
 
 - Tài khoản Google Workspace hoặc Google cá nhân
 - Quyền tạo Google Spreadsheet và Google Drive folder
+
+> **Mẹo:** Thay vì copy-paste từng file `.gs` / `index.html` thủ công, có thể dùng extension **Google Apps Script GitHub Assistant** (Chrome Web Store) để pull code thẳng từ repo GitHub vào Apps Script editor — nhanh hơn và tránh sai sót khi đồng bộ code mới.
+> Lưu ý: repo GitHub phải để **public** thì extension mới pull được (không hỗ trợ repo private trừ khi cấu hình thêm token truy cập).
