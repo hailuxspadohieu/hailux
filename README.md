@@ -1,6 +1,6 @@
 # HaiLux - Hệ thống quản lý công việc sửa đồ da
 
-Web app nội bộ xây dựng trên **Google Apps Script** + **Google Sheets**, phục vụ quản lý đơn sửa chữa đồ da tại tiệm HaiLux Luxury & Spa.
+Web app nội bộ xây dựng trên **Google Apps Script** + **Google Sheets**, phục vụ quản lý đơn sửa chữa đồ da tại tiệm HaiLux.
 
 ## Tính năng
 
