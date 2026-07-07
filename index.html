@@ -978,7 +978,7 @@ function openJobDetail(jobId, readOnly) {
       html += '</div>';
       html += '<div style="margin-top:4px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><strong>Chi tiết Task ('+job.tasks.length+')</strong>'+(readOnly?'':'<button class="btn btn-sm btn-blue" onclick="openAddTask(\''+job.id+'\')">+ Thêm Task</button>')+'</div>';
       html += '<div id="tl-'+job.id+'">';
-      html += renderTasksHtml(job.tasks, tst, job);
+      html += renderTasksHtml(job.tasks, tst, job, readOnly);
       html += '</div></div>';
       html += '</div>';
       setModal(html);
@@ -1028,7 +1028,7 @@ function renderDAG(tasks, tst) {
   return '<div class="dag-wrap"><div class="dag-flow">'+parts.join('')+'</div></div>';
 }
 
-function renderTasksHtml(tasks, tst, job) {
+function renderTasksHtml(tasks, tst, job, readOnly) {
   if (!tasks || !tasks.length) return '<div class="empty">Chưa có task nào</div>';
   var html = '';
   tasks.forEach(function(t, i) {
@@ -1047,7 +1047,14 @@ function renderTasksHtml(tasks, tst, job) {
     html += '<div style="display:flex;align-items:center;gap:4px">';
     html += (st?'<span class="badge" style="background:'+st.color+'22;color:'+st.color+'">'+st.label+'</span>':'');
     if (t.evidence_id || t.emp_notes) html += '<button class="btn btn-sm btn-outline" style="padding:3px 8px" data-t="'+snapData+'" onclick="_showEmpTaskSnap(this)">Chi tiết</button>';
-    html += '</div></div></div>';
+    html += '</div>';
+    if (!readOnly) {
+      html += '<div style="display:flex;gap:4px">';
+      html += '<button class="btn btn-sm btn-outline" onclick="openEditTask(\''+t.id+'\',\''+job.id+'\')">Sửa</button>';
+      html += '<button class="btn btn-sm btn-ghost" style="color:#e53935" onclick="delTask(\''+t.id+'\',\''+job.id+'\')">Xóa</button>';
+      html += '</div>';
+    }
+    html += '</div></div>';
   });
   return html;
 }
