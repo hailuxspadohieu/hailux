@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{{head}}
+<meta name="theme-color" content="#0F1A2E">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Be+Vietnam+Pro:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F1A2E}
+a{color:#C8874E}a:hover{color:#E0A36E}
+.row{display:flex;flex-wrap:wrap;gap:64px;align-items:center}
+.row > *{flex:1 1 420px;min-width:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+html{scroll-behavior:smooth}
+.btn{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background-color .3s,color .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(200,135,78,.3)}
+.media{overflow:hidden;border-radius:4px}
+.media img{display:block;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.media:hover img{transform:scale(1.06)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.item{transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .45s}
+.item:hover{transform:translateX(10px);border-color:#C8874E !important}
+.brand{display:flex;align-items:center;justify-content:center;text-align:center;transition:background-color .45s,color .45s,letter-spacing .45s}
+.brand:hover{background:#0F1A2E;color:#E0A36E;letter-spacing:3px}
+.card{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,border-color .5s}
+.card:hover{transform:translateY(-8px);box-shadow:0 28px 56px rgba(0,0,0,.4);border-color:#C8874E !important}
+.stat{transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .5s,background-color .5s}.stat:hover{transform:translateY(-6px);border-color:#E0A36E !important;background:rgba(224,163,110,.06)}
+.card > *{position:relative}.card > .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.card > img.bg{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.card:hover > img.bg{transform:scale(1.06)}
+.bimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;transition:opacity .6s,transform 1.2s cubic-bezier(.2,.7,.2,1)}.brand span{text-shadow:0 0 14px rgba(243,237,228,.95),0 0 4px rgba(243,237,228,.9)}.brand:hover .bimg{opacity:.8;transform:scale(1.08)}.brand:hover span{text-shadow:0 2px 12px rgba(15,26,46,.8)}
+.navlink{position:relative;padding:12px 20px;color:#F3EDE4;text-decoration:none;font-size:14px;letter-spacing:2.5px;text-transform:uppercase;font-weight:500}
+.navlink::after{content:"";position:absolute;left:20px;right:20px;bottom:6px;height:1px;background:#E0A36E;transform:scaleX(0);transform-origin:center;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.navlink:hover{color:#E0A36E}.navlink:hover::after{transform:scaleX(1)}
+@media (min-width:1000px){header .topnav{position:absolute;left:50%;transform:translateX(-50%)}}
+@media (max-width:640px){header .topnav{order:3;width:100%;justify-content:space-between;gap:0 !important}.navlink{flex:1 1 auto;text-align:center;padding:12px 8px;font-size:12px;letter-spacing:1.5px}.navlink::after{left:14px;right:14px}}
+.ombre-dark,.ombre-light{position:relative}.ombre-dark{overflow:hidden}
+.ombre-dark::before,.ombre-dark::after,.ombre-light::before,.ombre-light::after{content:"";position:absolute;left:0;right:0;height:150px;pointer-events:none;z-index:1}
+.ombre-dark::before{top:0;background:linear-gradient(180deg,rgba(243,237,228,.22),rgba(243,237,228,.08) 40%,rgba(243,237,228,0))}
+.ombre-dark::after{bottom:0;background:linear-gradient(0deg,rgba(243,237,228,.22),rgba(243,237,228,.08) 40%,rgba(243,237,228,0))}
+.ombre-light::before{top:0;background:linear-gradient(180deg,rgba(15,26,46,.28),rgba(15,26,46,.1) 40%,rgba(15,26,46,0))}
+.ombre-light::after{bottom:0;background:linear-gradient(0deg,rgba(15,26,46,.28),rgba(15,26,46,.1) 40%,rgba(15,26,46,0))}
+.ombre-dark > .row,.ombre-light > .row{position:relative;z-index:2}
+.chbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.chbg-ov{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(15,26,46,.93) 0%,rgba(15,26,46,.86) 50%,rgba(15,26,46,.9) 100%)}
+@media (max-width:640px){.chbg-ov{background:linear-gradient(180deg,rgba(15,26,46,.86),rgba(15,26,46,.92))}}
+html{scroll-padding-top:84px}
+.hdr{transition:background-color .4s,padding .4s,box-shadow .4s}
+.hdr.scrolled{background:rgba(15,26,46,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding-top:12px !important;padding-bottom:12px !important;box-shadow:0 1px 0 rgba(224,163,110,.2)}
+@media (max-width:640px){.hdr.scrolled > nav:not(.topnav){display:none !important}.hdr.scrolled .topnav{margin:0}}
+@media (max-width:640px){
+.hero{display:block !important;min-height:0 !important;background:#0F1A2E;padding-top:88px}
+.hero .hero-img{position:relative !important;inset:auto !important;display:block;height:auto !important;aspect-ratio:1479/1077;object-position:center !important}
+.hero .hero-ov{top:88px !important;bottom:auto !important;height:calc(100vw * 1077 / 1479) !important;background:linear-gradient(180deg,rgba(15,26,46,0) 0%,rgba(15,26,46,0) 55%,rgba(15,26,46,.75) 82%,#0F1A2E 100%) !important}.hero .hero-img{animation:none !important}
+.hero .hero-txt{margin-top:-56px !important;padding:0 5% 24px !important}.hero .hero-txt h1{text-shadow:0 2px 18px rgba(15,26,46,.7)}
+.hero h1 br{display:none}
+.hdr{flex-wrap:wrap;background:#0F1A2E;padding-top:14px !important;padding-bottom:6px !important;row-gap:2px !important}.hdr > nav:not(.topnav) .btn{font-size:0;gap:0;width:44px;height:44px;min-height:44px;padding:0;justify-content:center}
+.hdr > nav:not(.topnav) .btn svg{width:20px;height:20px}
+}
+.fab-call{display:none}
+@media (max-width:640px){
+.hdr > nav:not(.topnav){display:none !important}
+.fab-call{display:flex;position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:45;width:58px;height:58px;border-radius:50%;background:#C8874E;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.fab-call::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #E0A36E;animation:fabPulse 2.2s ease-out 2 forwards}
+@keyframes fabPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){.fab-call::before{animation:none}}
+.topnav .navlink + .navlink::before{content:"";position:absolute;left:0;top:50%;width:1px;height:24px;transform:translateY(-50%);background:linear-gradient(180deg,rgba(243,237,228,.1),rgba(243,237,228,.9),rgba(243,237,228,.1))}
+.hdr::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(180deg,rgba(15,26,46,.5),rgba(15,26,46,0));pointer-events:none;opacity:0;transition:opacity .4s}
+.hdr.scrolled::after{opacity:1}
+@media (max-width:640px){.hdr::after{opacity:1}}
+@media (max-width:640px){
+section:not(.hero){padding-top:64px !important;padding-bottom:64px !important}
+#ve-chung-toi{padding-top:48px !important}
+#ve-chung-toi > img{object-position:center 30% !important}
+#ve-chung-toi > div[aria-hidden="true"]{background:linear-gradient(180deg,rgba(15,26,46,.72) 0%,rgba(15,26,46,.84) 40%,rgba(15,26,46,.9) 100%) !important}
+.hero{padding-bottom:0 !important;padding-top:88px !important}
+.row{gap:28px !important}
+.media img{height:auto !important;aspect-ratio:4/5}
+.ombre-dark::before,.ombre-dark::after,.ombre-light::before,.ombre-light::after{height:80px}
+.hero h1{font-size:40px !important}
+.ombre-dark h2,.ombre-light h2,#ve-chung-toi h2,#lien-he h2{font-size:30px !important;line-height:1.15 !important;margin-bottom:22px !important}
+p[style*="font-size: 18px"],p[style*="font-size: 17px"]{font-size:16px !important;line-height:1.65 !important}
+.item{padding-top:16px !important}
+.ombre-dark .row > div > div[style*="gap: 28px"],.ombre-light .row > div > div[style*="gap: 28px"]{gap:18px !important}
+figure{padding:26px 22px 22px !important;margin-bottom:26px !important}
+figure blockquote{font-size:21px !important}
+.stat{padding:24px 8px !important;gap:10px !important}
+.stat > div:first-child{font-size:44px !important}
+.stat > div:last-child{font-size:12px !important;letter-spacing:2px !important}
+section[style*="padding: 64px 5%"] h2{font-size:26px !important}
+.card{padding:22px !important;gap:12px !important}
+.card div[style*="font-size: 30px"]{font-size:24px !important}
+#lien-he .rv[style*="margin-bottom: 44px"]{margin-bottom:28px !important}
+footer{padding:28px 5% calc(28px + 70px) !important}
+}
+@media (max-width:640px){
+.hdr{background:linear-gradient(180deg,#0D1729 0%,rgba(15,26,46,.97) 30%,rgba(15,26,46,.96) 100%) !important;box-shadow:none !important}
+.hdr::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(180deg,rgba(224,163,110,.06),rgba(224,163,110,0));pointer-events:none}
+.hdr::after{height:18px !important;background:linear-gradient(180deg,rgba(15,26,46,.6),rgba(15,26,46,0)) !important}
+.hdr.scrolled{background:linear-gradient(180deg,#0B1424 0%,rgba(15,26,46,.95) 50%,rgba(15,26,46,.88) 100%) !important}
+}
+@media (max-width:640px){
+.hdr > div:first-child{font-size:22px !important;letter-spacing:5px !important;line-height:1.2;overflow:hidden;max-height:calc(32px * (1 - var(--hp, 0)));opacity:calc(1 - var(--hp, 0) * 1.3);transform:translateY(calc(var(--hp, 0) * -10px)) scale(calc(1 - var(--hp, 0) * .08));transform-origin:left center;transition:max-height .25s ease-out,opacity .25s ease-out,transform .25s ease-out;will-change:max-height,opacity}
+.hdr{transition:background .5s ease,padding .45s cubic-bezier(.2,.7,.2,1)}
+html{scroll-snap-type:none !important}
+}
+@media (max-width:640px){
+.hdr,.hdr.scrolled{background:linear-gradient(180deg,rgba(15,26,46,calc(.55 + .4 * var(--hp, 0))) 0%,rgba(15,26,46,calc(.12 + .82 * var(--hp, 0))) 100%) !important;backdrop-filter:blur(calc(var(--hp, 0) * 12px));-webkit-backdrop-filter:blur(calc(var(--hp, 0) * 12px))}
+.hdr::before{display:none}
+.hdr::after{opacity:var(--hp, 0) !important}
+.hero{padding-top:0 !important}
+.hero .hero-ov{top:0 !important;background:linear-gradient(180deg,rgba(15,26,46,.35) 0%,rgba(15,26,46,0) 34%,rgba(15,26,46,0) 55%,rgba(15,26,46,.75) 82%,#0F1A2E 100%) !important}
+}
+#ve-chung-toi{padding-top:48px !important}
+.jr-cover{position:relative;z-index:1;max-width:1200px;margin:0 auto -86px;border-radius:4px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.jr-cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,rgba(15,26,46,0),rgba(15,26,46,.55) 45%,rgba(15,26,46,.92))}
+#ve-chung-toi > .row{position:relative;z-index:2}
+.jr-cover img{display:block;width:100%;height:260px;object-fit:cover;object-position:center 42%}
+@media (max-width:640px){#ve-chung-toi{padding-top:0 !important}.jr-cover{margin:0 -5.3% calc(-100vw * 1184 / 1776 / 3);border-radius:0;box-shadow:none}.jr-cover::after{height:60%;background:linear-gradient(180deg,rgba(15,26,46,0),rgba(15,26,46,.6) 45%,rgba(15,26,46,.95))}.jr-cover img{height:auto;aspect-ratio:1776/1184;object-position:center}}
+@media (max-width:640px){
+.ombre-dark > .row,.ombre-light > .row{flex-direction:column !important;flex-wrap:nowrap !important;align-items:stretch !important;gap:26px !important}
+.ombre-dark > .row > *,.ombre-light > .row > *{flex:none !important;width:100%}
+.ombre-dark .media,.ombre-light .media{order:-1;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.ombre-dark .media img,.ombre-light .media img{aspect-ratio:16/10 !important;height:auto !important;max-height:none !important;object-position:center 45% !important}
+}
+.hero-img{animation:kb 16s cubic-bezier(.2,.7,.2,1) both}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid #E0A36E;border-radius:50%;pointer-events:none;z-index:50;opacity:0;transition:width .35s,height .35s,margin .35s,background-color .35s,opacity .35s}
+.cursor.on{opacity:1}
+.cursor.big{width:76px;height:76px;margin:-38px 0 0 -38px;background:rgba(200,135,78,.16)}
+@media (hover:none){.cursor{display:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero-img{animation:none}.cursor{display:none}}
+@media (max-width:640px){section{padding-top:88px !important;padding-bottom:88px !important}.row{gap:40px}.media img{height:540px !important}.brands{grid-template-columns:repeat(3,minmax(0,1fr)) !important}.brand{font-size:15px !important;letter-spacing:.3px !important;line-height:1.2;padding:0 6px !important;min-height:78px}.more{grid-column:auto}.brand.more{font-size:12px !important}header .btn{min-height:44px;padding:0 16px;font-size:14px}}
+html{scroll-snap-type:none}
+section{scroll-snap-align:center;scroll-snap-stop:normal}
+footer{scroll-snap-align:end}
+.hero{scroll-snap-align:start !important}
+@media (min-width:900px) and (hover:hover){section{padding-top:clamp(56px,8vh,76px) !important;padding-bottom:clamp(56px,8vh,76px) !important}.media img{max-height:76vh}}
+.media.rv{opacity:1;transform:none;clip-path:inset(14% 0 14% 0);transition:clip-path .7s cubic-bezier(.2,.7,.2,1)}
+.media.rv img{transform:scale(1.08);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.media.rv.in{clip-path:inset(0 0 0 0)}
+.media.rv.in img{transform:scale(1)}
+.media.rv.in:hover img{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){html{scroll-snap-type:none;scroll-behavior:auto}.media.rv{clip-path:none}.media.rv img{transform:none}}
+.rv{transition-delay:0s !important}
+.btn,.fab-call,.navlink{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.fab-call{transition:transform .2s ease-out}
+@media (hover:none){.btn:hover{transform:none}}
+.btn:active,.fab-call:active{transform:scale(.96);transition-duration:.1s}
+.navlink:active{opacity:.6}
+:focus-visible{outline:2px solid #E0A36E;outline-offset:3px}
+@media (prefers-reduced-transparency:reduce){.hdr.scrolled{background:#0F1A2E !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
+</style>
+<noscript><style>.rv{opacity:1;transform:none}.media.rv{clip-path:none}.media.rv img{transform:none}</style></noscript>
+
+{{jsonld}}
+</head>
+<body>
+
+<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #F3EDE4; background: #0F1A2E; font-weight: 300">
+<div class="cursor" aria-hidden="true"></div>
+<a class="fab-call" href="tel:0866789336" aria-label="Gọi hotline 0866 789 336"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F1A2E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></a>
+
+<!-- HEADER -->
+<header class="hdr" style="position: fixed; top: 0px; left: 0; right: 0; z-index: 40; padding: 24px 5%; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<div style="font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; letter-spacing: 6px">HAILUX</div>
+<nav class="topnav" aria-label="Điều hướng chính" style="display: flex; gap: 0; align-items: center">
+<a class="navlink" href="#ve-chung-toi">Về chúng tôi</a>
+<a class="navlink" href="/dich-vu/">Dịch vụ</a>
+<a class="navlink" href="#lien-he">Liên hệ</a>
+</nav>
+<nav style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<a class="btn" href="tel:0866789336" aria-label="Gọi hotline 0866 789 336" style="color: #F3EDE4; border: 1px solid rgba(243,237,228,.4)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Hotline</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="position: relative; min-height: 760px; display: flex; align-items: flex-end; overflow: hidden">
+<img class="hero-img" src="/assets/xuong-phuc-hoi-tui-hailux-1479.webp" srcset="/assets/xuong-phuc-hoi-tui-hailux-640.webp 640w, /assets/xuong-phuc-hoi-tui-hailux-1479.webp 1479w" sizes="100vw" width="1479" height="1077" fetchpriority="high" alt="Thợ HAILUX đang phục hồi túi trong xưởng" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%">
+<div class="hero-ov" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,26,46,.55) 0%, rgba(15,26,46,.15) 35%, rgba(15,26,46,.92) 100%)"></div>
+<div class="hero-txt" style="position: relative; max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 5% 64px; box-sizing: border-box">
+<h1 class="rv" style="transition-delay: 0.35s; margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(44px, 6vw, 88px); line-height: 1.15; max-width: 995px"><span style="display: block; margin: 0 0 18px; font-family: 'Be Vietnam Pro', sans-serif; font-size: 15px; line-height: 1.6; letter-spacing: 2.5px; text-transform: uppercase; color: #F3EDE4; text-shadow: 0 1px 10px rgba(15,26,46,.9), 0 0 3px rgba(15,26,46,.8); font-weight: 500">Spa túi hiệu Hà Nội · Phục hồi đồ hiệu</span> Nghệ thuật phục hồi <br>và gìn giữ giá trị <span style="font-style: italic; color: rgb(224, 163, 110)">nguyên bản</span></h1>
+<p class="rv" style="transition-delay: 0.50s; margin: 28px 0 36px; font-size: 18px; line-height: 1.7; max-width: 620px; color: #E6DDD1">Nơi những di sản xa xỉ được hồi sinh bằng kỹ thuật cao và sự tận tâm tuyệt đối của người thợ.</p>
+<div class="rv" style="transition-delay: 0.65s; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn" href="https://www.facebook.com/profile.php?id=61550296863873" target="_blank" rel="noopener" style="background: #C8874E; color: #0F1A2E">LIÊN HỆ NGHỆ NHÂN<svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Trang Facebook đã xác minh"><path fill="#1877F2" d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"></path><path d="M7.8 12.2l2.8 2.8 5.6-5.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a class="btn" href="#cau-chuyen" style="color: #F3EDE4; background: rgba(22,52,110,.62); border: 1px solid rgba(243,237,228,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px)">Xem quy trình phục hồi</a>
+</div>
+</div>
+</section>
+
+<!-- HÀNH TRÌNH -->
+<section id="ve-chung-toi" style="position: relative; overflow: hidden; padding: 96px 5%; background: #0F1A2E; border-bottom: 1px solid rgba(224,163,110,.18)">
+<img src="/assets/cua-hang-hailux-1200.webp" srcset="/assets/cua-hang-hailux-640.webp 640w, /assets/cua-hang-hailux-1200.webp 1200w" sizes="100vw" width="1200" height="800" loading="lazy" decoding="async" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,26,46,.94) 0%, rgba(15,26,46,.86) 50%, rgba(15,26,46,.78) 100%)"></div>
+<div class="jr-cover rv"><img src="/assets/cua-hang-hailux-1200.webp" srcset="/assets/cua-hang-hailux-640.webp 640w, /assets/cua-hang-hailux-1200.webp 1200w" sizes="100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Không gian cửa hàng HAILUX với tranh treo tường và kệ túi"></div>
+<div class="row" style="position: relative; max-width: 1200px; margin: 0 auto; align-items: flex-start">
+<div class="rv">
+<p style="margin: 0 0 24px; display: flex; align-items: center; gap: 16px; font-size: 14px; letter-spacing: 3px; color: #E0A36E; font-weight: 500"><span style="width: 48px; height: 1px; background: #E0A36E" aria-hidden="true"></span>THE HAILUX JOURNEY</p>
+<h2 style="margin: 0 0 28px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.1; color: #F3EDE4">Hành trình từ đam mê<br>đến sự <span style="font-style: italic; color: #E0A36E">hoàn mỹ</span></h2>
+<div style="width: 64px; height: 1px; background: rgba(243,237,228,.4); margin-bottom: 28px" aria-hidden="true"></div>
+<p style="margin: 0 0 28px; font-family: 'Be Vietnam Pro', sans-serif; font-style: italic; font-size: 16px; line-height: 1.4; color: #E0A36E">Ra đời 2023 · 15 chuyên gia · Một tôn chỉ</p>
+<figure class="rv" style="margin: 0 0 32px; padding: 32px 36px 28px; background: rgba(224,163,110,.07); border: 1px solid rgba(224,163,110,.28); border-radius: 4px; position: relative">
+<div style="position: absolute; top: -26px; left: 28px; font-family: 'Cormorant Garamond', serif; font-size: 96px; line-height: 1; color: #E0A36E" aria-hidden="true">“</div>
+<blockquote style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.4; color: #F3EDE4">HAILUX không sinh ra để tham gia vào cuộc đua sẵn có, mà để mang đến thêm lựa chọn, năng lực phục vụ và giá trị mới cho khách hàng.</blockquote>
+<figcaption style="margin-top: 20px; display: flex; align-items: center; gap: 14px"><span style="width: 36px; height: 1px; background: #E0A36E" aria-hidden="true"></span><span><span style="display: block; font-size: 16px; font-weight: 600; color: rgb(243, 237, 228); letter-spacing: 0.5px">Ông: Tống Minh Hải<br><br></span><span style="display: block; font-size: 13px; letter-spacing: 2px; color: rgb(224, 163, 110); font-weight: 500">NGƯỜI SÁNG LẬP HAILUX</span></span></figcaption>
+</figure>
+<p style="margin: 0 0 20px; font-size: 18px; line-height: 1.8; color: #D5DCEA">Ra đời từ đội ngũ 3 nhân sự, HAILUX đã nhanh chóng phát triển thành tập thể 15 chuyên gia trong đủ lĩnh vực trong ngành phục hồi, với tôn chỉ: <em style="color: rgb(224, 163, 110); font-style: italic">“Giữ trọn giá trị nguyên bản”</em>.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.8; color: #D5DCEA; max-width: 590px">Tại HAILUX, mỗi chiếc túi không chỉ là vật dụng, mà là một di sản cần được bảo tồn. Với đội ngũ nghệ nhân sở hữu 5–10 năm kinh nghiệm mũi nhọn, chúng tôi không ngừng nghiên cứu kỹ thuật xử lý vi mô bề mặt — từ phục hồi cấu trúc da đến tinh chỉnh bề mặt kim loại.</p>
+</div>
+<div class="rv" style="transition-delay: 0.15s">
+<p style="margin: 0 0 24px; display: flex; align-items: center; gap: 16px; font-size: 14px; letter-spacing: 3px; color: #E0A36E; font-weight: 500"><span style="width: 48px; height: 1px; background: #E0A36E" aria-hidden="true"></span>CON SỐ BIẾT NÓI</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div class="stat" style="padding: 40px 20px; border: 1px solid rgba(224,163,110,.32); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(48px, 5vw, 72px); line-height: 1; color: #E0A36E"><span data-count-from="2000" data-count-to="2023">2023</span></div>
+<div style="font-size: 14px; letter-spacing: 3px; line-height: 1.6; color: #C9D3E6; font-weight: 500">NĂM THÀNH LẬP</div>
+</div>
+<div class="stat" style="padding: 40px 20px; border: 1px solid rgba(224,163,110,.32); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(48px, 5vw, 72px); line-height: 1; color: #E0A36E"><span data-count-from="0" data-count-to="15">15</span></div>
+<div style="font-size: 14px; letter-spacing: 3px; line-height: 1.6; color: #C9D3E6; font-weight: 500">CHUYÊN GIA LÀNH NGHỀ</div>
+</div>
+<div class="stat" style="padding: 40px 20px; border: 1px solid rgba(224,163,110,.32); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(48px, 5vw, 72px); line-height: 1; color: #E0A36E">5–<span data-count-from="0" data-count-to="10">10</span></div>
+<div style="font-size: 14px; letter-spacing: 3px; line-height: 1.6; color: #C9D3E6; font-weight: 500">NĂM KINH NGHIỆM MỖI NGHỆ NHÂN</div>
+</div>
+<div class="stat" style="padding: 40px 20px; border: 1px solid rgba(224,163,110,.32); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(48px, 5vw, 72px); line-height: 1; color: #E0A36E"><span data-count-from="0" data-count-to="20">20</span>+</div>
+<div style="font-size: 14px; letter-spacing: 3px; line-height: 1.6; color: #C9D3E6; font-weight: 500">THƯƠNG HIỆU CAO CẤP</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 01 – VẤN ĐỀ -->
+
+
+<!-- 02 – VỆ SINH & DƯỠNG -->
+<section class="ombre-dark" id="cau-chuyen" style="padding: 96px 5%">
+<img class="chbg" src="/assets/may-may-tui-da-901.webp" srcset="/assets/may-may-tui-da-480.webp 480w, /assets/may-may-tui-da-901.webp 901w" sizes="100vw" width="901" height="1600" loading="lazy" decoding="async" alt="" aria-hidden="true"><div class="chbg-ov" aria-hidden="true"></div>
+<div class="row" style="max-width: 1200px; margin: 0 auto">
+<div class="rv">
+<p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 3px; color: #C8874E; font-weight: 500">CHƯƠNG 01 — GIÁ TRỊ</p>
+<h2 style="margin: 0 0 28px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4vw, 56px); line-height: 1.1">Một vết trầy có thể lấy đi giá trị của cả chiếc túi</h2>
+<p style="margin: 0 0 20px; font-size: 18px; line-height: 1.8; color: #D8CDBF; max-width: 581px">Với những sản phẩm như túi và phụ kiện xa xỉ, việc xuất hiện những vết trầy xước lớn, bạc màu sẽ làm ảnh hưởng tới <strong style="color: #E0A36E; font-weight: 600">GIÁ TRỊ THƯƠNG MẠI</strong>!</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.8; color: #D8CDBF">Vì vậy tại HAILUX, mỗi can thiệp đều hướng tới một đích đến duy nhất: đưa sản phẩm về trạng thái <strong style="color: #F3EDE4; font-weight: 600">NGUYÊN BẢN</strong>.</p>
+</div>
+<div class="media rv"><img src="/assets/phuc-hoi-mau-tui-da-1200.webp" srcset="/assets/phuc-hoi-mau-tui-da-480.webp 480w, /assets/phuc-hoi-mau-tui-da-1200.webp 1200w" sizes="(max-width:1000px) 100vw, 570px" width="1200" height="1800" loading="lazy" decoding="async" alt="Chi tiết túi da màu nâu" style="width: 100%; height: 540px; object-fit: cover; border-radius: 4px"></div>
+</div>
+</section><section class="ombre-light" id="dich-vu" style="padding: 96px 5%; background: #F3EDE4; color: #0F1A2E">
+<div class="row" style="max-width: 1200px; margin: 0 auto; flex-wrap: wrap-reverse">
+<div class="media rv"><img src="/assets/ve-sinh-tui-da-1200.webp" srcset="/assets/ve-sinh-tui-da-480.webp 480w, /assets/ve-sinh-tui-da-1200.webp 1200w" sizes="(max-width:1000px) 100vw, 570px" width="1200" height="1800" loading="lazy" decoding="async" alt="Thợ đeo găng trắng vệ sinh túi da đen" style="width: 100%; height: 540px; object-fit: cover; border-radius: 4px"></div>
+<div class="rv">
+<p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 3px; color: #8A5A2E; font-weight: 600">CHƯƠNG 02 — CHĂM SÓC</p>
+<h2 style="margin: 0 0 36px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4vw, 56px); line-height: 1.1">Vệ sinh &amp; Dưỡng chuyên sâu</h2>
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div class="item" style="border-top: 1px solid #C3CADA; padding-top: 20px"><h3 style="margin: 0 0 8px; font-size: 15px; letter-spacing: 2px; font-weight: 600">VỆ SINH</h3><p style="margin: 0; font-size: 17px; line-height: 1.7; color: #2C3D5C">Làm sạch bằng dung dịch chuyên dụng, loại bỏ vết bẩn sâu mà không gây hại tới lớp da nguyên bản.</p></div>
+<div class="item" style="border-top: 1px solid #C3CADA; padding-top: 20px"><h3 style="margin: 0 0 8px; font-size: 15px; letter-spacing: 2px; font-weight: 600">DƯỠNG CHUYÊN SÂU</h3><p style="margin: 0; font-size: 17px; line-height: 1.7; color: #2C3D5C">Cấp ẩm, nuôi dưỡng và khôi phục độ mềm mại tự nhiên cho bề mặt da túi.</p></div>
+<div class="item" style="border-top: 1px solid #C3CADA; padding-top: 20px"><h3 style="margin: 0 0 8px; font-size: 15px; letter-spacing: 2px; font-weight: 600">XỬ LÝ VẾT BẨN&nbsp;</h3><p style="margin: 0; font-size: 17px; line-height: 1.7; color: #2C3D5C">Xử lý tình trạng mốc, vết son, rượu vang, ... vv trên đa dạng bề mặt vật liệu với độ an toàn cao nhất.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 03 – BỀ MẶT DA -->
+<section class="ombre-dark" style="padding: 96px 5%">
+<img class="chbg" src="/assets/kiem-tra-vien-tui-1066.webp" srcset="/assets/kiem-tra-vien-tui-480.webp 480w, /assets/kiem-tra-vien-tui-1066.webp 1066w" sizes="100vw" width="1066" height="1600" loading="lazy" decoding="async" alt="" aria-hidden="true"><div class="chbg-ov" aria-hidden="true"></div>
+<div class="row" style="max-width: 1200px; margin: 0 auto">
+<div class="rv">
+<p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 3px; color: #C8874E; font-weight: 500">CHƯƠNG 03 — PHỤC HỒI</p>
+<h2 style="margin: 0 0 36px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4vw, 56px); line-height: 1.1">Phục hồi bề mặt da</h2>
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div class="item" style="border-top: 1px solid #2C3D5C; padding-top: 20px"><p style="margin: 0; font-size: 17px; line-height: 1.7; color: #D8CDBF">Xử lý trầy xước, tái tạo lớp phủ màu và hiệu ứng <strong style="color: #F3EDE4; font-weight: 600">NGUYÊN BẢN</strong>.</p></div>
+<div class="item" style="border-top: 1px solid #2C3D5C; padding-top: 20px"><p style="margin: 0; font-size: 17px; line-height: 1.7; color: #D8CDBF">Phục hồi bề mặt vân da, viền túi bị trầy xước về <strong style="color: #F3EDE4; font-weight: 600">NGUYÊN BẢN</strong>.</p></div>
+<div class="item" style="border-top: 1px solid #2C3D5C; padding-top: 20px"><p style="margin: 0; font-size: 17px; line-height: 1.7; color: #D8CDBF">Phục hồi bề mặt da túi bị ám màu, điều chỉnh về <strong style="color: #F3EDE4; font-weight: 600">NGUYÊN BẢN</strong>.</p></div>
+</div>
+<div style="margin-top: 40px; padding: 28px 32px; background: #17253F; border-radius: 4px">
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #D8CDBF">Can thiệp chỉ được xử lý trong phạm vi vùng bị lỗi và <strong style="color: #E0A36E; font-weight: 600">100% ĐỀU ĐƯỢC GIỮ NGUYÊN VẸN MÀU CHỈ</strong> và chi tiết có giá trị thương mại.</p>
+</div>
+</div>
+<div class="media rv"><img src="/assets/van-da-duong-chi-1200.webp" srcset="/assets/van-da-duong-chi-480.webp 480w, /assets/van-da-duong-chi-1200.webp 1200w" sizes="(max-width:1000px) 100vw, 570px" width="1200" height="1800" loading="lazy" decoding="async" alt="Cận cảnh vân da và đường chỉ sau phục hồi" style="width: 100%; height: 540px; object-fit: cover; border-radius: 4px"></div>
+</div>
+</section>
+
+<!-- 04 – KẾT CẤU -->
+<section class="ombre-light" style="padding: 96px 5%; background: #F3EDE4; color: #0F1A2E">
+<div class="row" style="max-width: 1200px; margin: 0 auto; flex-wrap: wrap-reverse">
+<div class="media rv"><img src="/assets/kiem-tra-ket-cau-tui-1014.webp" srcset="/assets/kiem-tra-ket-cau-tui-480.webp 480w, /assets/kiem-tra-ket-cau-tui-1014.webp 1014w" sizes="(max-width:1000px) 100vw, 570px" width="1014" height="1800" loading="lazy" decoding="async" alt="Thợ kiểm tra kết cấu bên trong túi" style="width: 100%; height: 540px; object-fit: cover; border-radius: 4px"></div>
+<div class="rv">
+<p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 3px; color: #8A5A2E; font-weight: 600">CHƯƠNG 04 — PHỤC HỒI</p>
+<h2 style="margin: 0 0 36px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4vw, 56px); line-height: 1.1">Phục hồi kết cấu túi</h2>
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div class="item" style="border-top: 1px solid #C3CADA; padding-top: 20px"><p style="margin: 0; font-size: 17px; line-height: 1.7; color: #2C3D5C">Gia cố form dáng, khắc phục lỗi bung chỉ, đứt gãy da ở vị trí chịu lực.</p></div>
+<div class="item" style="border-top: 1px solid #C3CADA; padding-top: 20px"><p style="margin: 0; font-size: 17px; line-height: 1.7; color: #2C3D5C">Can thiệp chỉnh sửa kết cấu phía trong, đưa độ hoàn thiện sau phục hồi về <strong style="color: #0F1A2E; font-weight: 600">NGUYÊN BẢN</strong>.</p></div>
+<div class="item" style="border-top: 1px solid #C3CADA; padding-top: 20px"><p style="margin: 0; font-size: 17px; line-height: 1.7; color: #2C3D5C">Những dòng túi cần được gia cố bằng kỹ thuật cao như họa tiết trám của CHANEL, DIOR, ... vv đều được xử lý với độ hoàn thiện&nbsp;<br><strong style="color: rgb(30, 25, 21); font-weight: 600">NGUYÊN BẢN</strong>.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 05 – KIM LOẠI -->
+<section class="ombre-dark" style="padding: 96px 5%">
+<img class="chbg" src="/assets/tui-canvas-khoa-kim-loai-1066.webp" srcset="/assets/tui-canvas-khoa-kim-loai-480.webp 480w, /assets/tui-canvas-khoa-kim-loai-1066.webp 1066w" sizes="100vw" width="1066" height="1600" loading="lazy" decoding="async" alt="" aria-hidden="true"><div class="chbg-ov" aria-hidden="true"></div>
+<div class="row" style="max-width: 1200px; margin: 0 auto">
+<div class="rv">
+<p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 3px; color: #C8874E; font-weight: 500">CHƯƠNG 05 — PHỤC HỒI</p>
+<h2 style="margin: 0 0 28px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4vw, 56px); line-height: 1.1">Phục hồi trầy kim loại</h2>
+<p style="margin: 0 0 32px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; line-height: 1.45; color: #F3EDE4">Tại HAILUX, việc phục hồi kim loại không đơn thuần là làm mới. Đây là tổ hợp can thiệp về cơ khí chính xác và điện phân.</p>
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div class="item" style="border-top: 1px solid #2C3D5C; padding-top: 20px"><p style="margin: 0; font-size: 17px; line-height: 1.7; color: #D8CDBF">Những vết trầy xước trên từng bề mặt là khác nhau, cần phương án triển khai phục hồi chuyên biệt cho từng bề mặt, từng hiệu ứng và màu sắc.</p></div>
+<div class="item" style="border-top: 1px solid #2C3D5C; padding-top: 20px"><p style="margin: 0; font-size: 17px; line-height: 1.7; color: #D8CDBF">Tái tạo hiệu ứng vật lý và khúc xạ trên toàn dải màu ánh sáng — <strong style="color: #E0A36E; font-weight: 600">ĐẠT TIÊU CHUẨN THƯƠNG MẠI</strong>.</p></div>
+</div>
+</div>
+<div class="media rv"><img src="/assets/khoa-phu-kien-kim-loai-1200.webp" srcset="/assets/khoa-phu-kien-kim-loai-480.webp 480w, /assets/khoa-phu-kien-kim-loai-1200.webp 1200w" sizes="(max-width:1000px) 100vw, 570px" width="1200" height="1800" loading="lazy" decoding="async" alt="Khóa và phụ kiện kim loại sau phục hồi" style="width: 100%; height: 540px; object-fit: cover; border-radius: 4px"></div>
+</div>
+</section>
+
+<!-- CAM KẾT -->
+<section style="padding: 64px 5%; background: #17253F; text-align: center">
+<div class="rv" style="max-width: 860px; margin: 0 auto">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#C8874E" stroke-width="1.4" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
+<h2 style="margin: 24px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(32px, 3.6vw, 50px); line-height: 1.2">Sản phẩm sau phục hồi được kiểm tra và đồng bộ chất lượng theo <span style="color: rgb(224, 163, 110)">TIÊU CHUẨN THƯƠNG MẠI</span></h2>
+</div>
+</section>
+
+<!-- DỊCH VỤ -->
+<section style="padding: 96px 5%; background: #0F1A2E">
+<div class="rv" style="max-width: 1200px; margin: 0 auto">
+<p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 3px; color: #C8874E; font-weight: 500">DỊCH VỤ</p>
+<h2 style="margin: 0 0 36px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(32px, 3.6vw, 50px); line-height: 1.2">Túi của bạn đang gặp vấn đề gì?</h2>
+<style>.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 40px;margin:0;padding:0;list-style:none}.svc a{display:flex;justify-content:space-between;gap:16px;min-height:44px;padding:18px 0;border-top:1px solid #2C3D5C;color:#F3EDE4;text-decoration:none;font-size:17px;line-height:1.5}.svc a:hover{color:#E0A36E}</style>
+<ul class="svc">
+{{services}}
+</ul>
+</div>
+</section>
+
+<!-- THƯƠNG HIỆU -->
+<section style="padding: 96px 5%; background: #F3EDE4; color: #1E1915">
+<div class="rv" style="max-width: 1200px; margin: 0 auto; text-align: center">
+<svg width="64" height="64" viewBox="0 0 48 48" fill="none" stroke="#8A5A2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Biểu tượng chứng nhận" style="display: block; margin: 0 auto 20px"><path d="M24 4l3.4 2.5 4.2-.2 1.3 4 3.4 2.5-1.3 4 1.3 4-3.4 2.5-1.3 4-4.2-.2L24 29.6l-3.4-2.5-4.2.2-1.3-4-3.4-2.5 1.3-4-1.3-4 3.4-2.5 1.3-4 4.2.2z" fill="#1877F2" stroke="none"></path><path d="M18.6 17.2l3.9 3.9 7-7.3" stroke="#fff" stroke-width="2.6"></path><path d="M17 27.5L13 42l6-2.5 3.5 5 1.5-14.8" style="stroke: #2c3d5c; border-color: #2c3d5c"></path><path d="M31 27.5L35 42l-6-2.5-3.5 5-1.5-14.8" style="stroke: #2c3d5c; border-color: #2c3d5c"></path></svg>
+<p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 3px; color: #8A5A2E; font-weight: 600">ĐÃ ĐƯỢC TIN TƯỞNG</p>
+<h2 style="margin: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.25; color: #2c3d5c; max-width: 860px; margin-left: auto; margin-right: auto; text-wrap: balance">Chúng tôi đang sửa chữa, phục hồi các dòng túi của những <br>thương hiệu hàng đầu thế giới</h2>
+<div class="brands" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid #CDBFAE; border-left: 1px solid #CDBFAE; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; letter-spacing: 1px">
+<div class="brand" style="padding: 28px 10px; border-right: 1px solid #CDBFAE; border-bottom: 1px solid #CDBFAE; position: relative; overflow: hidden"><img class="bimg" src="/assets/hang-hermes-554.webp" width="554" height="554" loading="lazy" decoding="async" alt="" aria-hidden="true"><span style="position: relative">Hermès</span></div>
+<div class="brand" style="padding: 28px 10px; border-right: 1px solid #CDBFAE; border-bottom: 1px solid #CDBFAE; position: relative; overflow: hidden"><img class="bimg" src="/assets/hang-louis-vuitton-554.webp" width="554" height="554" loading="lazy" decoding="async" alt="" aria-hidden="true"><span style="position: relative">Louis Vuitton</span></div>
+<div class="brand" style="padding: 28px 10px; border-right: 1px solid #CDBFAE; border-bottom: 1px solid #CDBFAE; position: relative; overflow: hidden"><img class="bimg" src="/assets/hang-chanel-512.webp" width="512" height="598" loading="lazy" decoding="async" alt="" aria-hidden="true"><span style="position: relative">Chanel</span></div>
+<div class="brand" style="padding: 28px 10px; border-right: 1px solid #CDBFAE; border-bottom: 1px solid #CDBFAE; position: relative; overflow: hidden"><img class="bimg" src="/assets/hang-dior-399.webp" width="399" height="501" loading="lazy" decoding="async" alt="" aria-hidden="true"><span style="position: relative">Dior</span></div>
+<div class="brand" style="padding: 28px 10px; border-right: 1px solid #CDBFAE; border-bottom: 1px solid #CDBFAE; position: relative; overflow: hidden"><img class="bimg" src="/assets/hang-gucci-480.webp" width="480" height="639" loading="lazy" decoding="async" alt="" aria-hidden="true"><span style="position: relative">Gucci</span></div>
+<div class="brand" style="padding: 28px 10px; border-right: 1px solid #CDBFAE; border-bottom: 1px solid #CDBFAE; position: relative; overflow: hidden"><img class="bimg" src="/assets/hang-prada-320.webp" width="320" height="480" loading="lazy" decoding="async" alt="" aria-hidden="true"><span style="position: relative">Prada</span></div>
+<div class="brand" style="padding: 28px 10px; border-right: 1px solid #CDBFAE; border-bottom: 1px solid #CDBFAE; position: relative; overflow: hidden"><img class="bimg" src="/assets/hang-goyard-447.webp" width="447" height="447" loading="lazy" decoding="async" alt="" aria-hidden="true"><span style="position: relative">Goyard</span></div>
+<div class="brand" style="padding: 28px 10px; border-right: 1px solid #CDBFAE; border-bottom: 1px solid #CDBFAE; position: relative; overflow: hidden"><img class="bimg" src="/assets/hang-celine-509.webp" width="509" height="602" loading="lazy" decoding="async" alt="" aria-hidden="true"><span style="position: relative">Celine</span></div>
+<div class="brand" style="padding: 28px 10px; border-right: 1px solid #CDBFAE; border-bottom: 1px solid #CDBFAE; position: relative; overflow: hidden"><img class="bimg" src="/assets/hang-bottega-veneta-468.webp" width="468" height="655" loading="lazy" decoding="async" alt="" aria-hidden="true"><span style="position: relative">Bottega Veneta</span></div>
+<div class="brand" style="padding: 28px 10px; border-right: 1px solid #CDBFAE; border-bottom: 1px solid #CDBFAE; position: relative; overflow: hidden"><img class="bimg" src="/assets/hang-saint-laurent-225.webp" width="225" height="225" loading="lazy" decoding="async" alt="" aria-hidden="true"><span style="position: relative">Saint Laurent</span></div>
+<div class="brand" style="padding: 28px 10px; border-right: 1px solid #CDBFAE; border-bottom: 1px solid #CDBFAE; position: relative; overflow: hidden"><img class="bimg" src="/assets/hang-fendi-700.webp" width="700" height="700" loading="lazy" decoding="async" alt="" aria-hidden="true"><span style="position: relative">Fendi</span></div>
+<div class="brand" style="padding: 28px 10px; border-right: 1px solid #CDBFAE; border-bottom: 1px solid #CDBFAE; position: relative; overflow: hidden"><img class="bimg" src="/assets/hang-balenciaga-314.webp" width="314" height="432" loading="lazy" decoding="async" alt="" aria-hidden="true"><span style="position: relative">Balenciaga</span></div>
+<div class="brand" style="padding: 28px 10px; border-right: 1px solid #CDBFAE; border-bottom: 1px solid #CDBFAE; position: relative; overflow: hidden"><img class="bimg" src="/assets/hang-loewe-314.webp" width="314" height="432" loading="lazy" decoding="async" alt="" aria-hidden="true"><span style="position: relative">Loewe</span></div>
+<div class="brand" style="padding: 28px 10px; border-right: 1px solid #CDBFAE; border-bottom: 1px solid #CDBFAE; position: relative; overflow: hidden"><img class="bimg" src="/assets/hang-givenchy-365.webp" width="365" height="547" loading="lazy" decoding="async" alt="" aria-hidden="true"><span style="position: relative">Givenchy</span></div>
+<div class="brand more" style="padding: 28px 10px; border-right: 1px solid #CDBFAE; border-bottom: 1px solid #CDBFAE; font-family: 'Be Vietnam Pro', sans-serif; font-size: 16px; font-weight: 400; color: #2c3d5c; display: flex; align-items: center; justify-content: center; background-color: #f3ede4">... và nhiều hơn nữa !</div>
+</div>
+</div>
+</section>
+
+<!-- LIÊN HỆ -->
+<section id="lien-he" style="padding: 96px 5% 80px">
+<div style="max-width: 1200px; margin: 0 auto">
+<div class="rv" style="text-align: center; margin-bottom: 44px">
+<p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 3px; color: #C8874E; font-weight: 500">LIÊN HỆ HAILUX</p>
+<h2 style="margin: 0 0 20px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4.4vw, 62px); line-height: 1.1">Gửi ảnh chiếc túi của bạn — chúng tôi tư vấn phương án phục hồi</h2>
+<p style="margin: 0 auto; font-size: 18px; line-height: 1.7; color: #D8CDBF; max-width: 620px">Chọn kênh thuận tiện nhất để kết nối với đội ngũ HAILUX.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<a class="card rv" href="https://zalo.me/52528745233564803" target="_blank" rel="noopener" style="position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 30px; background: #17253F; border: 1px solid #2C3D5C; border-radius: 6px; text-decoration: none; color: #F3EDE4">
+<img class="bg" src="/assets/nen-1-225.webp" width="225" height="225" loading="lazy" decoding="async" alt="" aria-hidden="true" style="object-position: center"><div class="bg" aria-hidden="true" style="background: linear-gradient(180deg, rgba(23,37,63,.88) 0%, rgba(23,37,63,.72) 100%)"></div>
+<div style="width: 52px; height: 52px; border-radius: 14px; background: #0068FF; display: flex; align-items: center; justify-content: center; font-family: 'Be Vietnam Pro', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .2px; color: #fff" aria-label="Zalo">Zalo</div>
+<div style="font-size: 14px; letter-spacing: 2px; color: #A89B8C; font-weight: 500">ZALO OFFICIAL ACCOUNT</div>
+<div style="font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600">HAILUX Luxury &amp; Service</div>
+<div style="font-size: 15px; color: #E0A36E; font-weight: 500">Nhắn tin qua Zalo OA →</div>
+</a>
+<a class="card rv" href="https://www.facebook.com/profile.php?id=61550296863873" target="_blank" rel="noopener" style="position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 30px; background: #17253F; border: 1px solid #2C3D5C; border-radius: 6px; text-decoration: none; color: #F3EDE4">
+<img class="bg" src="/assets/nen-2-512.webp" width="512" height="598" loading="lazy" decoding="async" alt="" aria-hidden="true" style="object-position: center 30%"><div class="bg" aria-hidden="true" style="background: linear-gradient(180deg, rgba(23,37,63,.88) 0%, rgba(23,37,63,.72) 100%)"></div>
+<div style="width: 52px; height: 52px; border-radius: 14px; background: #1877F2; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"></path><circle cx="17" cy="9" r="2.4"></circle><path d="M15.5 14.2c2.6-.4 4.6 1.2 5 4.3"></path></svg></div>
+<div style="font-size: 14px; letter-spacing: 2px; color: #A89B8C; font-weight: 500">FANPAGE FACEBOOK</div>
+<div style="display: flex; align-items: center; gap: 10px; font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600">HAILUX<svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Trang đã xác minh"><path fill="#1877F2" d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"></path><path d="M7.8 12.2l2.8 2.8 5.6-5.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+<div style="font-size: 15px; color: #E0A36E; font-weight: 500">Theo dõi Fanpage →</div>
+</a>
+<div class="card rv" style="position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 30px; background: #17253F; border: 1px solid #2C3D5C; border-radius: 6px; color: #F3EDE4">
+<img class="bg" src="/assets/nen-3-399.webp" width="399" height="501" loading="lazy" decoding="async" alt="" aria-hidden="true" style="object-position: center 60%"><div class="bg" aria-hidden="true" style="background: linear-gradient(180deg, rgba(23,37,63,.93) 0%, rgba(23,37,63,.84) 100%)"></div>
+<div style="width: 52px; height: 52px; border-radius: 14px; background: #1877F2; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M5 21V8l7-4 7 4v13"></path><path d="M9.5 21v-6h5v6"></path></svg></div>
+<div style="font-size: 14px; letter-spacing: 2px; color: #A89B8C; font-weight: 500">HỆ THỐNG CỬA HÀNG</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(224,163,110,.18); border-radius: 6px">
+<div style="flex: none; width: 38px; height: 38px; border-radius: 50%; background: #0F1A2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E0A36E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></div>
+<div style="min-width: 0"><div style="display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(224,163,110,.16); color: #E0A36E; font-size: 12px; letter-spacing: 2px; font-weight: 600">CƠ SỞ 1 · HÀ NỘI</div><div style="margin-top: 6px; font-size: 17px; line-height: 1.45; font-weight: 600; color: #F3EDE4">110 Xã Đàn, phường Văn Miếu - Quốc Tử Giám, Hà Nội</div><a href="https://maps.app.goo.gl/wv1NfvFDVtsntLjN8" target="_blank" rel="noopener" style="display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 500; color: #E0A36E; text-decoration: underline; text-underline-offset: 3px">Chỉ đường →</a></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(224,163,110,.18); border-radius: 6px">
+<div style="flex: none; width: 38px; height: 38px; border-radius: 50%; background: #0F1A2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E0A36E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></div>
+<div style="min-width: 0"><div style="display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(224,163,110,.16); color: #E0A36E; font-size: 12px; letter-spacing: 2px; font-weight: 600">CƠ SỞ 2 · HÀ NỘI</div><div style="margin-top: 6px; font-size: 17px; line-height: 1.45; font-weight: 600; color: #F3EDE4">Căn 19DV10 Khu Đô Thị Tây Nam Linh Đàm</div><a href="https://maps.app.goo.gl/mNHW7YS9qyztguGS6" target="_blank" rel="noopener" style="display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 500; color: #E0A36E; text-decoration: underline; text-underline-offset: 3px">Chỉ đường →</a></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(224,163,110,.18); border-radius: 6px">
+<div style="flex: none; width: 38px; height: 38px; border-radius: 50%; background: #0F1A2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E0A36E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"></path><path d="M14 9h4l3 3v4h-7"></path><circle cx="7" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle></svg></div>
+<div style="min-width: 0"><div style="display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(224,163,110,.16); color: #E0A36E; font-size: 12px; letter-spacing: 2px; font-weight: 600">TP.HCM</div><div style="margin-top: 6px; font-size: 17px; line-height: 1.45; font-weight: 600; color: #F3EDE4">Giao &amp; Nhận tại nhà</div></div>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid #2C3D5C; font-size: 15px; font-weight: 500; color: #E0A36E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E0A36E" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Mở cửa 9:00 – 20:00 hằng ngày</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="padding: 36px 5%; border-top: 1px solid #223250; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; text-align: center; font-size: 14px; color: #A89B8C">
+<div style="font-family: 'Cormorant Garamond', serif; font-size: 22px; letter-spacing: 5px; color: #F3EDE4; font-weight: 600">HAILUX</div>
+<div style="width: 100%">Spa đồ hiệu tại Hà Nội · <a href="tel:0866789336">0866 789 336</a> · <a href="/dich-vu/">Dịch vụ</a> · <a href="/gioi-thieu/">Giới thiệu</a> · <a href="/lien-he/">Liên hệ</a></div>
+<div style="width: 100%">HAILUX là đơn vị phục hồi độc lập, không phải trung tâm ủy quyền của các hãng.</div>
+</footer>
+</div>
+
+<script>
+(function(){
+const doc = document;
+const els = doc.querySelectorAll('.rv');
+if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); }
+else {
+window.__hx_io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); window.__hx_io.unobserve(en.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+els.forEach((e) => window.__hx_io.observe(e));
+}
+const hdr = document.querySelector('.hdr'); const onScroll = () => { if (!hdr) return; hdr.classList.toggle('scrolled', window.scrollY > 40); hdr.style.setProperty('--hp', Math.min(1, Math.max(0, window.scrollY / 110)).toFixed(3)); }; window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const nums = doc.querySelectorAll('[data-count-to]');
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce && 'IntersectionObserver' in window) {
+window.__hx_cio = new IntersectionObserver((entries) => entries.forEach((en) => {
+if (!en.isIntersecting) return;
+const el = en.target; window.__hx_cio.unobserve(el);
+const from = +el.dataset.countFrom || 0, to = +el.dataset.countTo, t0 = performance.now(), dur = 1800;
+const step = (now) => { const p = Math.min(1, (now - t0) / dur); const k = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(from + (to - from) * k); if (p < 1) requestAnimationFrame(step); };
+el.textContent = from; requestAnimationFrame(step);
+}), { threshold: 0.5 });
+nums.forEach((n) => window.__hx_cio.observe(n));
+}
+const c = doc.querySelector('.cursor');
+if (!c || !window.matchMedia('(hover: hover)').matches) return;
+let x = 0, y = 0, cx = 0, cy = 0;
+window.__hx_onMove = (e) => { x = e.clientX; y = e.clientY; c.classList.add('on'); const t = e.target.closest && e.target.closest('a, button, .media, .brand, .stat'); c.classList.toggle('big', !!t); };
+window.__hx_onLeave = () => c.classList.remove('on');
+doc.addEventListener('mousemove', window.__hx_onMove);
+doc.addEventListener('mouseleave', window.__hx_onLeave);
+const tick = () => { cx += (x - cx) * 0.18; cy += (y - cy) * 0.18; c.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; window.__hx_raf = requestAnimationFrame(tick); };
+tick();
+})();
+</script>
+</body>
+</html>
