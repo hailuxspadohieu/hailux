@@ -12,6 +12,10 @@ SITE = "https://hailux.vn"
 PHONE, PHONE_TEXT = "0866789336", "0866 789 336"
 ZALO = "https://zalo.me/52528745233564803"
 FACEBOOK = "https://www.facebook.com/profile.php?id=61550296863873"
+YOUTUBE = "https://www.youtube.com/channel/UCxi6tXpAM0SePkuvEq2II5A"  # mã kênh, không đổi khi đổi tên
+TIKTOK = "https://www.tiktok.com/@hailuxspadohieu"
+SOCIAL = " · ".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in
+                    [("Facebook", FACEBOOK), ("YouTube", YOUTUBE), ("TikTok", TIKTOK)])
 STORES = [
     {"id": "xa-dan", "name": "HAILUX Xã Đàn", "street": "110 Xã Đàn", "area": "phường Văn Miếu - Quốc Tử Giám",
      "map": "https://maps.app.goo.gl/wv1NfvFDVtsntLjN8"},
@@ -63,7 +67,7 @@ ORG = {
     "@type": "Organization", "@id": SITE + "/#org", "name": "HAILUX",
     "alternateName": "Hailux - Spa Đồ Hiệu", "url": SITE + "/", "logo": SITE + "/assets/favicon.png",
     "image": SITE + "/assets/og-image.jpg", "telephone": "+84" + PHONE[1:], "foundingDate": "2023",
-    "founder": {"@type": "Person", "name": "Tống Minh Hải"}, "sameAs": [FACEBOOK, ZALO],
+    "founder": {"@type": "Person", "name": "Tống Minh Hải"}, "sameAs": [FACEBOOK, ZALO, YOUTUBE, TIKTOK],
 }
 WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "HAILUX",
            "inLanguage": "vi", "publisher": {"@id": ORG["@id"]}}
@@ -136,6 +140,7 @@ def page(title, desc, path, body, nodes):
 {stores}
 <p><a href="tel:{PHONE}">{PHONE_TEXT}</a> · Mở cửa 9:00–20:00 hằng ngày</p>
 <p><a href="/bao-gia/">Cách nhận báo giá</a></p>
+<p>{SOCIAL}</p>
 <p>{INDEPENDENT}</p>
 </div></footer>
 </body>
@@ -260,6 +265,7 @@ def home():
         "{{head}}": head("Spa túi hiệu Hà Nội, phục hồi đồ hiệu | HAILUX",
                          "HAILUX nhận spa, phục hồi và sửa túi hiệu tại Hà Nội: vệ sinh, xử lý trầy xước, phục hồi màu, mạ khóa, dựng form. 110 Xã Đàn và Tây Nam Linh Đàm.", "/"),
         "{{jsonld}}": jsonld(ORG, WEBSITE, *map(store_node, STORES)),
+        "{{social}}": SOCIAL,
         "{{services}}": "\n".join(f'<li><a href="/{s["slug"]}/">{escape(s["name"])}<span aria-hidden="true">→</span></a></li>' for s in SERVICES),
     }
     for key, value in parts.items():
