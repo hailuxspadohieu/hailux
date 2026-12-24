@@ -132,6 +132,7 @@ def page(title, desc, path, body, nodes):
 <p><strong>HAILUX</strong> · Spa đồ hiệu tại Hà Nội</p>
 {stores}
 <p><a href="tel:{PHONE}">{PHONE_TEXT}</a> · Mở cửa 9:00–20:00 hằng ngày</p>
+<p><a href="/bao-gia/">Cách nhận báo giá</a></p>
 <p>{INDEPENDENT}</p>
 </div></footer>
 </body>
@@ -160,7 +161,7 @@ def service_page(s):
 <section class="band"><div class="wrap two">
 <div><h2>Khi nào chưa nên làm?</h2><p>{escape(s["avoid"])}</p></div>
 <div><h2>Chi phí tính thế nào?</h2>
-<p>Chi phí tùy hãng, mẫu, chất liệu và mức độ hư hỏng. Bạn gửi 2–4 ảnh gồm toàn thân và cận cảnh chỗ cần xử lý, kỹ thuật viên sẽ báo hạng mục, chi phí và thời gian trước khi nhận làm.</p></div>
+<p>Chi phí tùy hãng, mẫu, chất liệu và mức độ hư hỏng. Bạn gửi 2–4 ảnh gồm toàn thân và cận cảnh chỗ cần xử lý, kỹ thuật viên sẽ báo hạng mục, chi phí và thời gian trước khi nhận làm.</p><p><a href="/bao-gia/">Cách chụp ảnh để nhận báo giá</a></p></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap faq"><h2>Câu hỏi thường gặp</h2>
 {faq}
@@ -209,6 +210,28 @@ def contact():
                       [ORG, *map(store_node, STORES), crumb_node])
 
 
+def quote():
+    path = "/bao-gia/"
+    nav, crumb_node = crumbs([("Trang chủ", "/"), ("Báo giá", path)])
+    desc = "Spa túi hiệu giá bao nhiêu? Chi phí tùy mẫu túi, chất liệu và mức hư hỏng. Xem cách chụp 2–4 ảnh gửi HAILUX qua Zalo để nhận báo giá trước khi làm."
+    body = f"""{nav}
+<div class="wrap lead">
+<div><h1>Spa túi hiệu giá bao nhiêu?</h1>
+<p>Chi phí tùy từng chiếc túi, nên HAILUX báo giá sau khi xem ảnh hoặc xem túi trực tiếp. Bạn gửi 2–4 ảnh qua Zalo, kỹ thuật viên sẽ báo hạng mục, chi phí và thời gian trước khi nhận làm.</p>{ACTIONS}</div>
+{picture("van-da-duong-chi", "Cận cảnh vân da và đường chỉ trên túi da nâu")}
+</div>
+<section class="light band"><div class="wrap two">
+<div><h2>Chụp ảnh thế nào?</h2><ol><li>Một ảnh toàn thân túi, chụp thẳng mặt trước</li><li>Ảnh cận từng chỗ cần xử lý</li><li>Ảnh góc, quai hoặc khóa nếu có hư hỏng</li><li>Chụp ở nơi đủ sáng tự nhiên, không dùng bộ lọc màu</li></ol></div>
+<div><h2>Gửi kèm thông tin gì?</h2><ul><li>Hãng và mẫu túi, nếu bạn biết</li><li>Tình trạng và điều bạn muốn làm</li><li>Túi đã từng sửa hoặc sơn lại chưa</li><li>Ngày bạn cần dùng túi, nếu gấp</li></ul></div>
+</div></section>
+<section class="band"><div class="wrap two">
+<div><h2>Điều gì quyết định chi phí?</h2><ul><li>Kích thước và mẫu túi</li><li>Loại da, vải hoặc kim loại</li><li>Mức độ và số chỗ hư hỏng</li><li>Có phải tháo túi hay thay vật liệu không</li></ul></div>
+<div><h2>Không có ảnh thì sao?</h2><p>Bạn mang túi đến 110 Xã Đàn hoặc cơ sở Tây Nam Linh Đàm, không cần đặt lịch trước. Xem <a href="/lien-he/">địa chỉ và chỉ đường</a>.</p></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><h2>Chọn dịch vụ</h2><ul class="list">{service_links(SERVICES)}</ul></div></section>"""
+    return path, page("Spa túi hiệu giá bao nhiêu? Cách nhận báo giá | HAILUX", desc, path, body, [ORG, crumb_node])
+
+
 def about():
     path = "/gioi-thieu/"
     nav, crumb_node = crumbs([("Trang chủ", "/"), ("Giới thiệu", path)])
@@ -249,7 +272,7 @@ def not_found():
 
 
 def main():
-    pages = [home(), services_index(), *map(service_page, SERVICES), about(), contact()]
+    pages = [home(), services_index(), *map(service_page, SERVICES), quote(), about(), contact()]
     for path, html in pages:
         target = OUT / path.strip("/") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
