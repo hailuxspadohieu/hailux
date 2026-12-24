@@ -1,4 +1,4 @@
-"""Nội dung các trang dịch vụ. Chỉ ghi điều Hailux đã xác nhận; không ghi giá (chủ shop quyết định 25/12/2026), bảo hành chờ chủ shop duyệt."""
+"""Nội dung các trang dịch vụ. Chỉ ghi điều Hailux đã xác nhận; không ghi giá (chủ shop quyết định 25/12/2026)."""
 
 SERVICES = [
     {

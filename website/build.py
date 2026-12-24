@@ -19,6 +19,9 @@ STORES = [
      "map": "https://maps.app.goo.gl/mNHW7YS9qyztguGS6"},
 ]
 INDEPENDENT = "HAILUX là đơn vị phục hồi độc lập, không phải trung tâm ủy quyền của các hãng."
+WARRANTY = "Bảo hành 6–12 tháng tùy ca phục hồi. Thời hạn cụ thể được báo cùng phương án."
+# Dịch vụ không phải phục hồi, không ghi thời hạn bảo hành
+NO_WARRANTY = {"ve-sinh-tui-hieu", "dan-seal-khoa-tui", "spa-giay-hieu"}
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 # Kích thước ảnh: tên -> (rộng nhỏ, rộng lớn, cao lớn)
 IMAGES = {
@@ -148,6 +151,7 @@ def service_page(s):
     path = f"/{s['slug']}/"
     nav, crumb_node = crumbs([("Trang chủ", "/"), ("Dịch vụ", "/dich-vu/"), (s["name"], path)])
     items = lambda key: "".join(f"<li>{escape(x)}</li>" for x in s[key])
+    warranty = "" if s["slug"] in NO_WARRANTY else f"<p>{WARRANTY}</p>"
     faq = "\n".join(f"<div><h3>{escape(q)}</h3><p>{escape(a)}</p></div>" for q, a in s["faq"])
     body = f"""{nav}
 <div class="wrap lead">
@@ -161,7 +165,7 @@ def service_page(s):
 <section class="band"><div class="wrap two">
 <div><h2>Khi nào chưa nên làm?</h2><p>{escape(s["avoid"])}</p></div>
 <div><h2>Chi phí tính thế nào?</h2>
-<p>Chi phí tùy hãng, mẫu, chất liệu và mức độ hư hỏng. Bạn gửi 2–4 ảnh gồm toàn thân và cận cảnh chỗ cần xử lý, kỹ thuật viên sẽ báo hạng mục, chi phí và thời gian trước khi nhận làm.</p><p><a href="/bao-gia/">Cách chụp ảnh để nhận báo giá</a></p></div>
+<p>Chi phí tùy hãng, mẫu, chất liệu và mức độ hư hỏng. Bạn gửi 2–4 ảnh gồm toàn thân và cận cảnh chỗ cần xử lý, kỹ thuật viên sẽ báo hạng mục, chi phí và thời gian trước khi nhận làm.</p>{warranty}<p><a href="/bao-gia/">Cách chụp ảnh để nhận báo giá</a></p></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap faq"><h2>Câu hỏi thường gặp</h2>
 {faq}
@@ -226,7 +230,7 @@ def quote():
 </div></section>
 <section class="band"><div class="wrap two">
 <div><h2>Điều gì quyết định chi phí?</h2><ul><li>Kích thước và mẫu túi</li><li>Loại da, vải hoặc kim loại</li><li>Mức độ và số chỗ hư hỏng</li><li>Có phải tháo túi hay thay vật liệu không</li></ul></div>
-<div><h2>Không có ảnh thì sao?</h2><p>Bạn mang túi đến 110 Xã Đàn hoặc cơ sở Tây Nam Linh Đàm, không cần đặt lịch trước. Xem <a href="/lien-he/">địa chỉ và chỉ đường</a>.</p></div>
+<div><h2>Bảo hành</h2><p>{WARRANTY}</p><h2>Không có ảnh thì sao?</h2><p>Bạn mang túi đến 110 Xã Đàn hoặc cơ sở Tây Nam Linh Đàm, không cần đặt lịch trước. Xem <a href="/lien-he/">địa chỉ và chỉ đường</a>.</p></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap"><h2>Chọn dịch vụ</h2><ul class="list">{service_links(SERVICES)}</ul></div></section>"""
     return path, page("Spa túi hiệu giá bao nhiêu? Cách nhận báo giá | HAILUX", desc, path, body, [ORG, crumb_node])
@@ -243,7 +247,7 @@ def about():
 {picture("xuong-phuc-hoi-tui-hailux", "Thợ HAILUX đang phục hồi túi trong xưởng")}
 </div>
 <section class="light band"><div class="wrap two">
-<div><h2>Cách HAILUX làm việc</h2><ul><li>Kỹ thuật viên xem ảnh hoặc xem túi trực tiếp trước khi tư vấn</li><li>Báo hạng mục, chi phí và thời gian trước khi nhận làm</li><li>Chỉ can thiệp trong vùng bị lỗi, giữ nguyên màu chỉ của túi</li><li>Kiểm tra tổng thể trước khi giao lại</li></ul></div>
+<div><h2>Cách HAILUX làm việc</h2><ul><li>Kỹ thuật viên xem ảnh hoặc xem túi trực tiếp trước khi tư vấn</li><li>Báo hạng mục, chi phí và thời gian trước khi nhận làm</li><li>Chỉ can thiệp trong vùng bị lỗi, giữ nguyên màu chỉ của túi</li><li>Kiểm tra tổng thể trước khi giao lại</li><li>{WARRANTY}</li></ul></div>
 <div><h2>Đội ngũ</h2><p>Các nghệ nhân có 5–10 năm kinh nghiệm, phụ trách những phần việc khác nhau: vệ sinh, xử lý bề mặt da, may và kết cấu, kim loại.</p><p>{INDEPENDENT}</p></div>
 </div></section>
 <section class="band"><div class="wrap"><h2>Dịch vụ</h2><ul class="list">{service_links(SERVICES)}</ul></div></section>"""
