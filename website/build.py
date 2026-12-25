@@ -65,7 +65,7 @@ def jsonld(*nodes):
 
 ORG = {
     "@type": "Organization", "@id": SITE + "/#org", "name": "HAILUX",
-    "alternateName": "Hailux - Spa Đồ Hiệu", "url": SITE + "/", "logo": SITE + "/assets/favicon.png",
+    "alternateName": "Hailux - Spa Đồ Hiệu", "url": SITE + "/", "logo": SITE + "/assets/icon-512.png",
     "image": SITE + "/assets/og-image.jpg", "telephone": "+84" + PHONE[1:], "foundingDate": "2023",
     "founder": {"@type": "Person", "name": "Tống Minh Hải"}, "sameAs": [FACEBOOK, ZALO, YOUTUBE, TIKTOK],
 }
@@ -122,7 +122,10 @@ def page(title, desc, path, body, nodes):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {head(title, desc, path)}
 <meta name="theme-color" content="#0F1A2E">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 {FONTS}
 <link rel="stylesheet" href="/assets/site.css">
 {jsonld(*nodes)}
